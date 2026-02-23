@@ -17,8 +17,6 @@ public class App {
         SessionFactory factory = cfg.buildSessionFactory();
         Session session = factory.openSession();
         session.beginTransaction();
-
-        // HQL query (EXP-3)
         Query<String> query = session.createQuery(
                 "select studentName from Student where marks > 70",
                 String.class
